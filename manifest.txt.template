@@ -1,0 +1,17 @@
+in:
+  - app/*.py
+  - assets/fonts/*.ttf
+  - configs/*.yaml
+  - doc/*
+  - ml/*.py
+  - configeur.py 
+  - export.py
+  - infer_rt.py
+  - logo.png
+  - signal_samplement.py
+  - train.py
+  - requirements.txt
+  - packages.*
+
+artifect:
+  - novia.zip
