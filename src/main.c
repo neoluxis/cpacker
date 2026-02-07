@@ -133,7 +133,19 @@ int main(int argc, char **argv) {
     if (path_join2(output_dir, sizeof(output_dir), base_dir, "packages") != 0) die("output_dir too long");
     if (portable_mkdir(output_dir) != 0 && errno != EEXIST) die("mkdir packages");
 
-    char temp_template[] = "/tmp/atarashi_cpackXXXXXX";
+    // Create .gitignore in packages folder to exclude packaged files
+    char gitignore_path[PATH_MAX];
+    if (path_join2(gitignore_path, sizeof(gitignore_path), output_dir, ".gitignore") != 0) die("gitignore_path too long");
+    FILE *f = fopen(gitignore_path, "w");
+    if (f) {
+        fprintf(f, "# Ignore all package files\n*\n");
+        fclose(f);
+    } else {
+        fprintf(stderr, "Warning: failed to create .gitignore\n");
+    }
+
+    char temp_template[PATH_MAX];
+    if (path_join2(temp_template, sizeof(temp_template), output_dir, "tempXXXXXX") != 0) die("temp_template too long");
     char *temp_dir = portable_mkdtemp(temp_template);
     if (!temp_dir) die("mkdtemp");
 
